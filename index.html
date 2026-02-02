@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Voting System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Online Voting System</h1>
+        </header>
+
+        <div id="auth-section">
+            <div class="form-container" id="login-form">
+                <h2>Voter Login</h2>
+                <input type="text" id="voter-id" placeholder="Voter ID" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button onclick="login()">Login</button>
+                <p>Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+            </div>
+
+            <div class="form-container" id="register-form" style="display: none;">
+                <h2>Voter Registration</h2>
+                <input type="text" id="reg-name" placeholder="Full Name" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="text" id="reg-voter-id" placeholder="Choose Voter ID" required>
+                <input type="password" id="reg-password" placeholder="Choose Password" required>
+                <button onclick="register()">Register</button>
+                <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+            </div>
+        </div>
+
+        <div id="voting-section" style="display: none;">
+            <h2>Cast Your Vote</h2>
+            <div id="candidates-list">
+                <!-- Candidates will be loaded here -->
+            </div>
+            <div class="button-group">
+                <button id="submit-vote" onclick="submitVote()" disabled>Submit Vote</button>
+                <button id="view-results" onclick="showResults()">View Results</button>
+                <button onclick="logout()">Logout</button>
+            </div>
+            
+            <!-- Thank You Popup -->
+            <div id="thank-you-popup" class="popup">
+                <div class="popup-content">
+                    <h3>Thank You for Voting!</h3>
+                    <p>Your vote has been recorded successfully.</p>
+                    <button onclick="closeThankYou()">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="results-section" style="display: none;">
+            <h2>Election Results</h2>
+            <div id="results-container">
+                <!-- Results will be displayed here -->
+            </div>
+            <button onclick="showVoting()">Back to Voting</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div id="admin-section" style="display: none;">
+            <h2>Admin Panel</h2>
+            <button onclick="showResults()">View Results</button>
+            <button onclick="resetElection()">Reset Election</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script src="voter.js"></script>
+    <script src="election.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
